@@ -4,23 +4,8 @@
 <div class=bar><div class=two><input id=nm placeholder="Your name"><input id=ph type=tel placeholder="Phone number"></div><div class=two><a style="background:#c2410c" href="tel:+19318549855">Call to Order</a><a style="background:#111" href="https://square.link/u/zqlWWwGv">Pay Online</a></div><a id=w style="background:#25D366" href="#" onclick="ord();return false">Order on WhatsApp</a></div>
 <script>
 const M=`Soups|Tomato Soup:4.99;Sweet Corn Soup Veg:4.99;Sweet Corn Soup Chicken:5.99;Mulligatawny Soup:4.99;Hot & Sour Soup Veg:4.99;Hot & Sour Soup Chicken:5.99
-Veg Appetizers|Vegetable Samosa (2):5.99;Samosa Chaat:7.99;Onion Pakora:6.99;Vegetable Pakora:6.99;Paneer Pakora:8.99;Gobi Manchurian:9.99;Chilli Gobi:9.99;Chilli Paneer:10.99;Baby Corn Manchurian:9.99;Aloo Tikki Chaat:7.99;Masala Papad:3.99
+Veg Appetizers|Vegetable Samosa (2):5.99;Samosa Chaat:7.99;Onion Pakora:6.99;Vegetable Pakora:6.99;Gobi Manchurian:9.99;Chilli Gobi:9.99;Chilli Paneer:10.99;Baby Corn Manchurian:9.99;Aloo Tikki Chaat:7.99;Masala Papad:3.99
 Non-Veg Appetizers|Chicken 65:11.99;Chilli Chicken:11.99;Chicken Manchurian:11.99;Apollo Fish:12.99;Chilli Shrimp:12.99;Goat Sukka:13.99;Chicken Sukka:11.99
-Tandoori|Tandoori Chicken Full:22.99;Chicken Tikka:13.99;Seekh Kebab Lamb:14.99;Tandoori Shrimp:15.99;Paneer Tikka:12.99;Tandoori Mixed Grill:18.99
+Tandoori|Chicken Tikka:13.99;Seekh Kebab Lamb:14.99;Tandoori Shrimp:15.99;Paneer Tikka:12.99
 Chicken Entrees|Butter Chicken:15.99;Chicken Tikka Masala:15.99;Chicken Curry:14.99;Chicken Vindaloo:15.99;Chicken Korma:15.99;Chicken Saag:15.99;Chicken Chettinad:15.99;Chicken Kadai:15.99
-Lamb & Goat|Lamb Curry:16.99;Lamb Rogan Josh:17.99;Lamb Vindaloo:17.99;Lamb Korma:17.99;Lamb Saag:17.99;Lamb Madras:17.99;Lamb Kadai:17.99;Goat Curry:16.99;Goat Rogan Josh:17.99;Goat Vindaloo:17.99;Goat Korma:17.99;Goat Saag:17.99;Goat Chettinad:17.99
-Seafood|Fish Curry:16.99;Fish Masala:16.99;Fish Vindaloo:16.99;Shrimp Curry:16.99;Shrimp Masala:16.99;Shrimp Vindaloo:16.99;Shrimp Korma:16.99;Shrimp Saag:16.99
-Vegetarian|Dal Tadka:12.99;Chana Masala:12.99;Aloo Gobi:12.99;Baingan Bharta:13.99;Mix Vegetable Curry:12.99;Vegetable Korma:13.99;Vegetable Jalfrezi:13.99;Malai Kofta:14.99;Palak Paneer:14.99;Paneer Butter Masala:14.99;Paneer Tikka Masala:14.99;Kadai Paneer:14.99;Shahi Paneer:14.99;Mutter Paneer:13.99;Paneer Bhurji:14.99;Gongura Paneer:14.99;Navratan Korma:13.99;Dum Aloo:12.99
-Biryani|Vegetable Biryani:12.99;Egg Biryani:12.99;Chicken Biryani:14.99;Chicken 65 Biryani:15.99;Boneless Chicken Biryani:15.99;Lamb Biryani:16.99;Goat Biryani:16.99;Shrimp Biryani:16.99;Fish Biryani:16.99;Paneer Biryani:14.99;Family Chicken Biryani:34.99;Family Goat Biryani:39.99
-Rice & Noodles|Jeera Rice:4.99;Vegetable Fried Rice:10.99;Egg Fried Rice:10.99;Chicken Fried Rice:11.99;Shrimp Fried Rice:12.99;Hakka Noodles Veg:10.99;Hakka Noodles Chicken:11.99;Hakka Noodles Shrimp:12.99;Schezwan Noodles Chicken:12.99
-Breads|Butter Naan:3.99;Garlic Naan:4.49;Cheese Naan:5.99;Chilli Garlic Naan:4.99;Onion Kulcha:4.99;Aloo Paratha:5.99;Paneer Kulcha:5.99;Tandoori Roti:2.99;Butter Roti:3.49;Poori (2):4.99;Bhatura (2):4.99;Assorted Bread Basket:9.99
-Sides|Raita:2.99;Plain Yogurt:2.99;Mango Chutney:2.99;Mint Chutney:1.99;Tamarind Chutney:1.99;Mixed Pickle:2.99;Papad:1.99;Basmati Rice:3.99
-Desserts|Gulab Jamun (2):4.99;Rasmalai (2):5.99;Kheer:4.99;Mango Kulfi:4.99;Pistachio Kulfi:4.99;Carrot Halwa:5.99
-Drinks|Mango Lassi:4.99;Sweet Lassi:4.49;Salt Lassi:4.49;Masala Chai:3.49;Madras Coffee:3.49;Soft Drink:1.99;Bottled Water:1.49;Mango Juice:3.99`;
-let N=[],P=[],C=[],S=[],h='';
-M.split('\n').forEach(l=>{let[a,b]=l.split('|');h+='<h2>'+a+'</h2>';b.split(';').forEach(x=>{let[n,p]=x.split(':');let i=N.length;N.push(n);P.push(+p);C.push(0);S.push('Medium');h+=`<div class=r><div class=n>${n}</div><div class=p>$${p}</div><button onclick="chg(${i},-1)">-</button><div class=q id=q${i}>0</div><button onclick="chg(${i},1)">+</button></div><div class=s id=s${i}>${['Mild','Medium','Hot'].map(s=>`<button class="b${i}" onclick="sp(${i},'${s}')">${s}</button>`).join('')}</div>`})});
-m.innerHTML=h;
-function sp(i,s){S[i]=s;document.querySelectorAll('.b'+i).forEach(b=>b.className='b'+i+(b.textContent==s?' on':''))}
-function chg(i,d){C[i]=Math.max(0,C[i]+d);document.getElementById('q'+i).textContent=C[i];document.getElementById('s'+i).style.display=C[i]?'flex':'none';sp(i,S[i]);let t=C.reduce((a,c,j)=>a+c*P[j],0)*0.9;w.textContent='Order on WhatsApp'+(t?' - $'+t.toFixed(2)+' (10% OFF)':'')}
-function ord(){let a=N.map((n,i)=>C[i]?C[i]+' x '+n+' ('+S[i]+')':0).filter(Boolean);if(!a.length)return alert('Please add a dish first');if(!nm.value.trim()||!ph.value.trim())return alert('Please enter your name and phone number');let t=C.reduce((x,c,j)=>x+c*P[j],0);location.href='https://wa.me/19312525449?text='+encodeURIComponent('Hello Persis Indian Grill, I want to order:\nName: '+nm.value+'\nPhone: '+ph.value+'\n'+a.join('\n')+'\nSubtotal $'+t.toFixed(2)+'\n10% OFF -$'+(t*0.1).toFixed(2)+'\nTotal $'+(t*0.9).toFixed(2))}
-</script>
+Lamb & Goat|Lamb Curry:16.99;Lamb Rogan Josh:17.99;Lamb Vindaloo:17.99;L
